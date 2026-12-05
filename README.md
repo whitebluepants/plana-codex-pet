@@ -1,44 +1,47 @@
-# Plana Codex Pets
+# Plana & Kei · Codex Pets
 
-Custom Codex pet assets for Plana.
+《蔚蓝档案》的普拉娜与凯伊。下载或克隆仓库后，可离线试用指针跟随、九种动作和深浅背景。[互动预览](./preview.html) · [版本对比与制作说明](./review.html)
 
-This repository contains two installable variants:
+![普拉娜与凯伊的九种动作及十六向注视](./previews/companions.gif)
 
-- `plana`: the original version.
-- `plana-smooth`: a smoother version with cleaner small-size rendering.
+| 角色 | 目录 | 格式 | 完整动作表 |
+| --- | --- | --- | --- |
+| 普拉娜 · 五月初版 | `pets/plana` | v1 | [查看](./pets/plana/contact-sheet.png) |
+| 普拉娜 Smooth | `pets/plana-smooth` | v2 | [查看](./pets/plana-smooth/contact-sheet.png) |
+| 凯伊 (Kei) | `pets/kei` | v2 | [查看](./pets/kei/contact-sheet.png) |
 
-## Preview
+## 这次更新
 
-### Plana
+五月的两版普拉娜采用同一种 v1 格式。Smooth 在小尺寸下能看清侧跑时的眼睛和发梢，初版的深色轮廓更突出。本次升级沿用 Smooth 的 ID 和造型，调整了跳跃与趴倒的落点。等你回复时，她会双手合在胸前，工作时会点平板。[五月两版同尺寸对比](./previews/may-comparison.png)
 
-![Plana contact sheet](./pets/plana/contact-sheet.png)
+v1 有 9 行、57 个动作帧，精灵图为 1536 × 1872。v2 在末尾加了两行，存放从正上方顺时针排列的 16 个注视姿势，共 73 帧，精灵图为 1536 × 2288。两种格式的单格都是 192 × 208。指针在角色中心附近时，预览会回到待机。
 
-### Plana Smooth
+凯伊采用日服公开的「新身体」造型。白长发、黑色侧蝴蝶结、粉色方形光环和蓝领带是这套小人保留的识别点。[官方角色介绍](https://x.com/Blue_ArchiveJP/status/2015621284898775451) · [官方角色 PV](https://www.youtube.com/watch?v=0lDEWRX-aQI)
 
-![Plana Smooth contact sheet](./pets/plana-smooth/contact-sheet.png)
+## 安装到 Codex 桌面端
 
-## Files
+在仓库根目录执行下列对应命令，安装两只 v2 桌宠。每个目录只需 `pet.json` 和 `spritesheet.webp`。安装后到「设置 → 宠物」刷新并选择角色。[桌面宠物说明](https://learn.chatgpt.com/docs/pets)
 
-Each pet folder contains:
+**Windows PowerShell**
 
-- `pet.json`: Codex pet manifest.
-- `spritesheet.webp`: final spritesheet used by Codex.
-- `contact-sheet.png`: preview sheet for all animation rows.
-
-## Install
-
-Install both pets into your local Codex pets directory:
-
-```bash
-mkdir -p ~/.codex/pets/plana ~/.codex/pets/plana-smooth
-cp pets/plana/pet.json ~/.codex/pets/plana/pet.json
-cp pets/plana/spritesheet.webp ~/.codex/pets/plana/spritesheet.webp
-cp pets/plana-smooth/pet.json ~/.codex/pets/plana-smooth/pet.json
-cp pets/plana-smooth/spritesheet.webp ~/.codex/pets/plana-smooth/spritesheet.webp
+```powershell
+$petRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
+foreach ($pet in 'plana-smooth', 'kei') {
+    $target = Join-Path $petRoot "pets/$pet"
+    New-Item -ItemType Directory -Path $target -Force | Out-Null
+    Copy-Item -LiteralPath "./pets/$pet/pet.json", "./pets/$pet/spritesheet.webp" -Destination $target -Force
+}
 ```
 
-## Notes
+**macOS / Linux**
 
-- Built from a custom `hatch-pet` workflow in Codex.
-- The published files are final packaged assets plus contact-sheet previews.
-- Intermediate generation files are not included in this repository.
+```sh
+pet_root="${CODEX_HOME:-$HOME/.codex}/pets"
+for pet in plana-smooth kei
+do
+  mkdir -p "$pet_root/$pet"
+  cp "pets/$pet/pet.json" "pets/$pet/spritesheet.webp" "$pet_root/$pet/"
+done
+```
+
+想使用五月初版时，将安装名单换成 `plana` 即可。[并排预览 MP4](./previews/companions.mp4)
