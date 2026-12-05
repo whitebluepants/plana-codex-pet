@@ -18,6 +18,10 @@ v1 有 9 行、57 个动作帧，精灵图为 1536 × 1872。v2 在末尾加了�
 
 凯伊采用日服公开的「新身体」造型。白长发、黑色侧蝴蝶结、粉色方形光环和蓝领带是这套小人保留的识别点。[官方角色介绍](https://x.com/Blue_ArchiveJP/status/2015621284898775451) · [官方角色 PV](https://www.youtube.com/watch?v=0lDEWRX-aQI)
 
+## 保存到 ChatGPT 账户
+
+在支持 Pets 工具的对话里，提供角色目录中的 `spritesheet.webp`，并说明要创建新宠物，或更新账户里哪一个已有条目。两份 v2 精灵图都已通过云端校验。上传后可以在账户的宠物列表里选择角色。
+
 ## 安装到 Codex 桌面端
 
 在仓库根目录执行下列对应命令，安装两只 v2 桌宠。每个目录只需 `pet.json` 和 `spritesheet.webp`。安装后到「设置 → 宠物」刷新并选择角色。[桌面宠物说明](https://learn.chatgpt.com/docs/pets)
